@@ -15,13 +15,13 @@ Checked on 2026-12-22, on Windows 11.
 
 | Check | Passed? | What I read |
 | --- | --- | --- |
-| 1. Git and GitHub | Yes | – |
-| 2. The terminal | Yes | – |
-| 3. Reading TypeScript | Yes | – |
-| 4. HTTP, JSON and APIs | Yes | – |
-| 5. SQL basics | Yes | – |
-| 6. Keeping secrets safe | Yes | – |
-| 7. Working with Claude in a Claude project | Yes | – |
+| 1. Git and GitHub | Yes | Yes |
+| 2. The terminal | Yes | Yes |
+| 3. Reading TypeScript | Yes | Yes |
+| 4. HTTP, JSON and APIs | Yes | Yes |
+| 5. SQL basics | Yes | Yes |
+| 6. Keeping secrets safe | Yes | Yes |
+| 7. Working with Claude in a Claude project | Yes | Yes |
 
 ## Reflection
 
