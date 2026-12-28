@@ -1,0 +1,24 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+# Generate the secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Where `npm run dev` serves the Worker. Use your workers.dev URL when deployed.
+BETTER_AUTH_URL=http://localhost:5173
+#
+# No database string here: the Worker reaches Neon through its HYPERDRIVE
+# binding, as the stockroom_connector role. The connection strings live in
+# their own git-ignored files, one job each:
+#
+# .env.owner-dev   DATABASE_URL=<your step-06-dev branch, owner role (neondb_owner)>
+#                  For npm run db:migrate:dev, db:seed:dev and db:connector-password:dev.
+# .env.step-06     DATABASE_URL=<the step-06 branch, owner role>
+#                  For npm run db:migrate:step, db:seed:step and db:connector-password:step.
+# .env.connector-dev
+#                  CONNECTOR_DATABASE_URL=<step-06-dev, as stockroom_connector>
+#                  Written for you by npm run db:connector-password:dev; npm run dev
+#                  connects to it in place of Hyperdrive (cloudflare.config.ts).
+# .env.test        TEST_DATABASE_URL=<your step-06-dev branch, owner role>
+#                  Each test run creates its own databases and a login role there
+#                  (test_<time>_<random>) and drops them when it ends.
+#
+# Owner strings may use Neon's pooled address (host ending -pooler); the scripts
+# and tests switch to the direct address where they need it.
