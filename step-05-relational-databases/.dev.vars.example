@@ -1,0 +1,18 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+# Generate the secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Where `npm run dev` serves the Worker. Use your workers.dev URL when deployed.
+BETTER_AUTH_URL=http://localhost:5173
+# Your Neon dev branch's pooled connection string (Neon console: Connect, pick
+# the dev branch, "Connection pooling" on). npm run dev and
+# npm run db:migrate:dev both read it from here.
+DATABASE_URL=postgresql://USER:PASSWORD@ep-EXAMPLE-pooler.REGION.aws.neon.tech/neondb?sslmode=require
+#
+# For the step-05 branch (the one the deployed Worker uses), make a second
+# git-ignored file, .env.step-05, with one line: DATABASE_URL=<the step-05
+# branch's pooled connection string>. npm run db:migrate:step reads it.
+#
+# For npm test, make a third git-ignored file, .env.test, with one line:
+# TEST_DATABASE_URL=<your step-05-dev branch's connection string>. Each test
+# run creates its own databases there (test_<time>_<random>) and drops them
+# when it ends, so the tests never touch neondb.
