@@ -1,0 +1,11 @@
+-- Better Auth's SSO plugin (@better-auth/sso): one row per company identity
+-- provider. Generated with `npx auth generate` from src/auth-plugins.ts; the
+-- only difference from 0001 is this table. A new migration, never an edit to
+-- 0001, which has already run.
+--
+-- oidcConfig holds the provider's client secret, like account.accessToken holds
+-- tokens: D1 is auth data only, and only this Worker can read it.
+-- organizationId binds the provider to one company (TENANCY.md, "Single
+-- sign-on"); domainVerified stays empty until the company proves it owns the
+-- email domain.
+create table "ssoProvider" ("id" text not null primary key, "issuer" text not null, "oidcConfig" text, "samlConfig" text, "userId" text not null references "user" ("id") on delete cascade, "providerId" text not null unique, "organizationId" text, "domain" text not null, "domainVerified" integer);
