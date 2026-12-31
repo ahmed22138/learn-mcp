@@ -1,0 +1,86 @@
+{
+	"about": "The retrieval question set (book lesson 19.16): six questions per company, five the policies answer and one they don't, in a salesperson's own words rather than the rules' wording. Each expects a document and line (the rule that answers it) or \"abstain\". npm run eval:retrieval reports how many expected rules are in the top three and how many off-topic questions abstained. Change it only with the person who owns the policies, because only they know the right answers. The products list is find_products' set: three requests by product code and three by meaning, each expecting the product that should come first. Search by words lives in Postgres, so the tests run it (test/product-search.test.ts) rather than npm run eval:retrieval.",
+	"version": 1,
+	"questions": [
+		{
+			"id": "iw-1",
+			"set": "indus-wholesale",
+			"question": "How much off can I give a shop without asking my manager?",
+			"expect": { "document": "discounts", "line": 1 }
+		},
+		{
+			"id": "iw-2",
+			"set": "indus-wholesale",
+			"question": "A shop says the oil tins we delivered yesterday are leaking. What do we do?",
+			"expect": { "document": "returns", "line": 2 }
+		},
+		{
+			"id": "iw-3",
+			"set": "indus-wholesale",
+			"question": "Can a brand-new shop buy from us on credit?",
+			"expect": { "document": "credit-terms", "line": 2 }
+		},
+		{
+			"id": "iw-4",
+			"set": "indus-wholesale",
+			"question": "Do we give anything extra when a customer orders 60 cartons at once?",
+			"expect": { "document": "discounts", "line": 4 }
+		},
+		{
+			"id": "iw-5",
+			"set": "indus-wholesale",
+			"question": "Will we take back a carton the shop has already opened, if nothing is wrong with it?",
+			"expect": { "document": "returns", "line": 3 }
+		},
+		{
+			"id": "iw-6",
+			"set": "indus-wholesale",
+			"question": "How many days of annual leave do salespeople get?",
+			"expect": "abstain"
+		},
+		{
+			"id": "mm-1",
+			"set": "margalla-mart",
+			"question": "How much off can I give a shop without asking my manager?",
+			"expect": { "document": "discounts", "line": 1 }
+		},
+		{
+			"id": "mm-2",
+			"set": "margalla-mart",
+			"question": "A customer lost the receipt but wants to return something. What can they get?",
+			"expect": { "document": "returns", "line": 5 }
+		},
+		{
+			"id": "mm-3",
+			"set": "margalla-mart",
+			"question": "Can a walk-in customer take the goods now and pay next week?",
+			"expect": { "document": "credit-terms", "line": 1 }
+		},
+		{
+			"id": "mm-4",
+			"set": "margalla-mart",
+			"question": "Does the loyalty card discount come on top of the discount I give?",
+			"expect": { "document": "discounts", "line": 4 }
+		},
+		{
+			"id": "mm-5",
+			"set": "margalla-mart",
+			"question": "An office client hasn't paid a bill from ten days ago. Can they still buy on account?",
+			"expect": { "document": "credit-terms", "line": 4 }
+		},
+		{
+			"id": "mm-6",
+			"set": "margalla-mart",
+			"question": "What is the phone number of the warehouse in Rawalpindi?",
+			"expect": "abstain"
+		}
+	],
+	"products": [
+		{ "id": "p-1", "request": "Do we have OIL-SUN-5L in stock?", "expectFirst": "OIL-SUN-5L", "kind": "code" },
+		{ "id": "p-2", "request": "What is the list price of TEA-GRN-25?", "expectFirst": "TEA-GRN-25", "kind": "code" },
+		{ "id": "p-3", "request": "Find product SPC-GRM-100", "expectFirst": "SPC-GRM-100", "kind": "code" },
+		{ "id": "p-4", "request": "oil for deep frying samosas", "expectFirst": "OIL-SUN-5L", "kind": "meaning" },
+		{ "id": "p-5", "request": "a sweet dessert for Eid", "expectFirst": "SEA-SHK-1KG", "kind": "meaning" },
+		{ "id": "p-6", "request": "flour for making roti", "expectFirst": "ATTA-CHK-10", "kind": "meaning" }
+	]
+}

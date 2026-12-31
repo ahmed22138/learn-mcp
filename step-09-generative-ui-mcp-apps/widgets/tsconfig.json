@@ -1,0 +1,22 @@
+{
+	// The widgets run in the browser, inside the host's sandboxed iframe, not
+	// in the Worker. So they get their own settings: the DOM and JSX, and no
+	// Workers types. The Worker's tsconfig.json leaves this folder out.
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		// Vite's client types, so `import "./theme.css"` type-checks.
+		"types": ["vite/client"],
+		"strict": true,
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"isolatedModules": true,
+		"verbatimModuleSyntax": true,
+		"skipLibCheck": true
+	},
+	"include": ["."],
+	"exclude": ["dist"]
+}

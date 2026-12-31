@@ -1,0 +1,37 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+# Generate the secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Where `npm run dev` serves the Worker. Use your workers.dev URL when deployed.
+BETTER_AUTH_URL=http://localhost:5173
+#
+# No database string here: the Worker reaches Neon through its HYPERDRIVE
+# binding, as the stockroom_connector role. The connection strings live in
+# their own git-ignored files, one job each:
+#
+# .env.owner-dev   DATABASE_URL=<your step-09-dev branch, owner role (neondb_owner)>
+#                  For npm run db:migrate:dev, db:seed:dev and db:connector-password:dev.
+# .env.step-09     DATABASE_URL=<the step-09 branch, owner role>
+#                  For npm run db:migrate:step, db:seed:step and db:connector-password:step.
+# .env.connector-dev
+#                  CONNECTOR_DATABASE_URL=<step-09-dev, as stockroom_connector>
+#                  Written for you by npm run db:connector-password:dev; npm run dev
+#                  connects to it in place of Hyperdrive (cloudflare.config.ts).
+# .env.enterprise-1
+#                  DATABASE_URL=<the enterprise company's own database, owner role>
+#                  (the database enterprise_1 on the step-09 branch). For
+#                  npm run db:migrate:enterprise-1 and db:seed:enterprise-1, and read
+#                  by npm run db:migrate:all (one .env.<name> per dedicated binding
+#                  HYPERDRIVE_<NAME>). It shares stockroom_connector with the step-09
+#                  branch, so its password is set by db:connector-password:step.
+# .env.test        TEST_DATABASE_URL=<your step-09-dev branch, owner role>
+#                  Each test run creates its own databases and a login role there
+#                  (test_<time>_<random>) and drops them when it ends.
+# .env.workers-ai  WORKERS_AI_ACCOUNT_ID=<your Cloudflare account ID>
+#                  WORKERS_AI_API_TOKEN=<an API token with Workers AI Read and Edit only>
+#                  For npm run embed and embed:dev, which call bge-m3 through the
+#                  Workers AI REST API from your machine. Deliberately not named
+#                  CLOUDFLARE_API_TOKEN: cf would pick that up for deploys too.
+#                  The Worker itself needs no token: it uses its AI binding.
+#
+# Owner strings may use Neon's pooled address (host ending -pooler); the scripts
+# and tests switch to the direct address where they need it.

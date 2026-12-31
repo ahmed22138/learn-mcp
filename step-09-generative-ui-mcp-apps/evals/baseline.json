@@ -1,0 +1,12 @@
+{
+	"@cf/baai/bge-m3": {
+		"foundInTop3": 8,
+		"correctAbstentions": 2,
+		"threshold": 0.55
+	},
+	"test-lexicon-v1": {
+		"foundInTop3": 6,
+		"correctAbstentions": 1,
+		"threshold": 0.3
+	}
+}

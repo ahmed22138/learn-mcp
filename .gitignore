@@ -25,3 +25,4 @@ hyperdrive.json
 # Python caches from the bootcamp skills
 __pycache__/
 *.pyc
+step-08-semantic-search-pgvector/.dev.vars.example

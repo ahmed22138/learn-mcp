@@ -1,0 +1,11 @@
+# Hyperdrive requests hold the connector's password once
+# npm run db:connector-password:step has filled them in. The root .gitignore
+# covers hyperdrive.json; this covers hyperdrive-<name>.json for each dedicated
+# tenant database (TENANCY.md).
+hyperdrive*.json
+
+# A secrets file for `cf deploy --secrets-file`: real secret values, never committed.
+.secrets*
+
+# Built widgets: made by npm run build:widgets from widgets/<name>/, never edited by hand.
+widgets/dist/

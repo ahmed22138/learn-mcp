@@ -1,0 +1,127 @@
+/* The order form and its receipt. Colours from theme.css. */
+h2 {
+	font-size: var(--font-heading-sm-size, 1.05em);
+	margin: 0 0 8px;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+.row label {
+	display: grid;
+	gap: 4px;
+	flex: 1 1 12em;
+	font-size: 0.92em;
+	color: var(--sr-text-muted);
+}
+select,
+input,
+button {
+	font: inherit;
+	color: var(--sr-text);
+	background: var(--sr-bg);
+	border: 1px solid var(--sr-border);
+	border-radius: var(--sr-radius);
+	padding: 5px 8px;
+	min-width: 0;
+}
+fieldset {
+	border: 1px solid var(--sr-border);
+	border-radius: var(--sr-radius);
+	padding: 8px 10px 10px;
+	margin: 0 0 10px;
+}
+legend {
+	font-size: 0.92em;
+	color: var(--sr-text-muted);
+	padding: 0 4px;
+}
+.line {
+	display: grid;
+	/* product | quantity | amount | remove */
+	grid-template-columns: 1fr 5.5em 6.5em auto;
+	gap: 6px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+.line label,
+.line select,
+.line input {
+	width: 100%;
+}
+/* On a phone the product name needs the whole width: it gets its own row,
+ * with quantity, amount and remove beneath it. */
+@media (max-width: 480px) {
+	.line {
+		grid-template-columns: 1fr 6.5em auto;
+		padding-bottom: 6px;
+		border-bottom: 1px solid var(--sr-border);
+	}
+	.line label:first-child {
+		grid-column: 1 / -1;
+	}
+}
+.num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+button {
+	cursor: pointer;
+	background: transparent;
+}
+button.primary {
+	background: var(--color-background-inverse, light-dark(#1c1917, #f5f5f4));
+	color: var(--color-text-inverse, light-dark(#ffffff, #1c1917));
+	border-color: transparent;
+	padding: 6px 16px;
+	font-weight: 600;
+}
+button.remove {
+	padding: 2px 8px;
+}
+button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+	outline: 2px solid var(--color-ring-primary, Highlight);
+	outline-offset: 1px;
+}
+.total {
+	margin: 0 0 10px;
+}
+.sr-warning {
+	color: var(--color-text-warning, light-dark(#92400e, #fcd34d));
+	margin: 0 0 8px;
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+th,
+td {
+	padding: 5px 8px;
+	text-align: left;
+	border-top: 1px solid var(--sr-border);
+}
+thead th {
+	color: var(--sr-text-muted);
+	font-weight: 600;
+	font-size: 0.92em;
+}
+tfoot th,
+tfoot td {
+	font-weight: 600;
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
